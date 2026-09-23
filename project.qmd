@@ -1,6 +1,6 @@
 ---
 title: Zero Emissions Vehicles in California
-author: Drew Watkins
+author: Aritra Nag
 format: typst
 ---
 
