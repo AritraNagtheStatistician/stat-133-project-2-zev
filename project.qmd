@@ -34,19 +34,19 @@ zev_ZIP <- read_excel("data/New_ZEV_Sales_Last_updated_07-17-2026_ada.xlsx",
 
 After reviewing all three sheets and the dashboard documentation, explain precisely whether the data records new ZEV sales, purchases, or registrations.
 
-[Your answer here.]
+The data records new ZEV registrations. 
 
 #### Included and excluded transactions
 
 What types of transactions are included in the tally, and what types are excluded?
 
-[Your answer here.]
+Car sales are included in the tally for the quarter if they are registered before the end of the quarter and belong to a valid ZIP code. They are excluded if they are not registered before the end of the quarter and, more importantly, if they are from out-of-state or a remote area not in a statistical MSA (hence the exclusion of Modoc County in the data).
 
 #### Unit of observation
 
 For the County sheet, what does each row represent?
 
-[Your answer here.]
+Each row represents the number of cars of a specific model registered in a county in a year. 
 
 ### Part 3: Checking the Dashboard
 
