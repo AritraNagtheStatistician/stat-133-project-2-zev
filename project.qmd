@@ -10,9 +10,9 @@ Replace the placeholders below with your responses and R code. Refer to the proj
 
 Write three different questions you are curious about that can be answered by interacting with the CEC dashboard.
 
-1. 
-2. [Your second question here.]
-3. [Your third question here.]
+1. What county sold the greatest number of electric cars last year?
+2. How fast have the sales of electric vehicles grown from year-to-year?
+3. What share of vehicle sales this quarter were ZEV sales?
 
 ### Part 2: The Data Behind the Dashboard
 
@@ -21,7 +21,9 @@ Write three different questions you are curious about that can be answered by in
 Save `New_ZEV_Sales_Last_updated_07-17-2026_ada.xlsx` in your repository's `data/` folder. Add code below to load the packages you need and import the County sheet as `zev`.
 
 ```{r}
-# Add your package-loading and data-import code here.
+library(readxl)
+zev <- read_excel("data/New_ZEV_Sales_Last_updated_07-17-2026_ada.xlsx",
+  sheet = "County")
 ```
 
 #### What does the data record?
