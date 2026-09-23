@@ -1,6 +1,6 @@
 ---
 title: Zero Emissions Vehicles in California
-author: Your Name Here
+author: Drew Watkins
 format: typst
 ---
 
@@ -10,7 +10,7 @@ Replace the placeholders below with your responses and R code. Refer to the proj
 
 Write three different questions you are curious about that can be answered by interacting with the CEC dashboard.
 
-1. [Your first question here.]
+1. 
 2. [Your second question here.]
 3. [Your third question here.]
 
