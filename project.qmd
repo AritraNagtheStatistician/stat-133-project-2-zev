@@ -99,27 +99,30 @@ The results from the code (14611 vehicles) and the dashboard are exactly identic
 
 #### 4. 2026 total sales separated by BEV, PHEV, and FCEV
 
-**Dashboard location and reported value(s):** [Your response here.]
+**Dashboard location and reported value(s):** The results are reported in the top-left below the YTD 2026 ZEV sales, and the dashboard reports that 132,453 BEVs, 18,901 PHEVs, and 171 FCEVs were sold in 2026. 
 
 ```{r}
-# Add your dplyr pipeline here.
+zev_County |>
+     filter(zev_County$`Data Year` == 2026) |>
+     group_by(FUEL_TYPE) |>
+     summarize("2026 total sales" = sum(`Number of Vehicles`))
 ```
 
 **Result and comparison, or explanation of why this cannot be recreated:**
 
-[Your response here.]
+The results are exactly identical to the dashboard (132453 BEVs, 171 FEVs, 18901 PHEVs), but the naming of the rows here uses the fuel type instead of the acronyms for the vehicles which correspond to those fuel types. 
 
 #### 5. Year-to-date ZEV Share
 
-**Dashboard location and reported value(s):** [Your response here.]
+**Dashboard location and reported value(s):** The statistic is in the top-right corner, and the reported YTD ZEV share is 17.5%. 
 
 ```{r}
-# Add your dplyr pipeline here.
+#Cannot be created
 ```
 
 **Result and comparison, or explanation of why this cannot be recreated:**
 
-[Your response here.]
+This cannot be recreated from the ZEV data alone because it requires the calculation of the total number of vehicle sales, which is only possible if the data recording the registrations of all vehicles is imported from the CA DMV.
 
 #### 6. Counts of 2026 Tesla sales, split by model
 
