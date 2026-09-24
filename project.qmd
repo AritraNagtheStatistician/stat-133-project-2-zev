@@ -126,29 +126,40 @@ This cannot be recreated from the ZEV data alone because it requires the calcula
 
 #### 6. Counts of 2026 Tesla sales, split by model
 
-**Dashboard location and reported value(s):** [Your response here.]
+**Dashboard location and reported value(s):** This data is located in the top of the table at the bottom-center of the dashboard. The reported counts by model are 53,682 Model Ys, 17,827 Model 3s, 2,809 Model Xs, 1,667 Model Ss, and 1,499 Cybertrucks.
 
 ```{r}
-# Add your dplyr pipeline here.
+zev_County |> 
+     filter(MAKE == "Tesla", zev_County$`Data Year` == 2026) |>
+     group_by(MODEL) |>
+     summarize("Number of Tesla Sales in 2026 by Model" = sum(`Number of Vehicles`)) |>
+     arrange(desc(`Number of Tesla Sales in 2026 by Model`)) 
+
 ```
 
 **Result and comparison, or explanation of why this cannot be recreated:**
 
-[Your response here.]
+The results of 1499 Cybertrucks, 17,827 Model 3s, 1,667 Model Ss, 2,809 Model Xs, and 53,682 Model Ys corresponds exactly to the results in the dashboard. However, I am unable to recreate the barplot in the dashboard without an appropriate graphical package such as ggplot2 or breaking the pipeline to run barplot().
 
 #### 7. Counts of 2026 sales, split first by make, then by model
 
 Optional extra challenge: replicate the dashboard’s row arrangement.
 
-**Dashboard location and reported value(s):** [Your response here.]
+**Dashboard location and reported value(s):** 
 
 ```{r}
-# Add your dplyr pipeline here.
+zev_County |>
+     filter(`Data Year` == 2026) |>
+     group_by(MAKE, MODEL) |>
+     summarize("Sales by Make and Model" = sum(`Number of Vehicles`)) |>
+     mutate("Total Sales by Make" = sum(`Sales by Make and Model`)) |>
+     arrange(desc(`Total Sales by Make`), desc(`Sales by Make and Model`)) |>
+     select(-4)
 ```
 
 **Result and comparison, or explanation of why this cannot be recreated:**
 
-[Your response here.]
+I was able to replicate the dashboard exactly by creating an auxillary column listing the total sales by make, arranging by that column and then the sales by make and model, and dropping the column of the total sales by make. 
 
 ### Part 4: Beyond the Dashboard
 
