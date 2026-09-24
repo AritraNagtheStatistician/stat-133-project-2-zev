@@ -54,43 +54,48 @@ For each statistic, identify where it appears on the dashboard and recreate it f
 
 #### 1. Cumulative light-duty ZEV sales through 2026
 
-**Dashboard location and reported value(s):** [Your response here.]
+**Dashboard location and reported value(s):** The location is in the top-left corner. The reported value is 2,702,646 newly registered ZEVs in cumulative sales.
 
 ```{r}
-# Add your dplyr pipeline here.
+zev_County |>
+     summarize("Cumulative light-duty ZEV sales" = sum(`Number of Vehicles`))
 ```
 
 **Result and comparison, or explanation of why this cannot be recreated:**
 
-[Your response here.]
+The results from the dashboard and the code (2702646 vehicles) are exactly identical. 
 
 #### 2. Year-to-date 2026 total sales
 
-**Dashboard location and reported value(s):** [Your response here.]
+**Dashboard location and reported value(s):** The location is in the top-center, and the reported value is 151,525 ZEVs newly registered in 2026.
 
 ```{r}
-# Add your dplyr pipeline here.
+zev_County |>
+     filter(zev_County$`Data Year` == 2026) |>
+     summarize("2026 YTD Sales" = sum(`Number of Vehicles`))
 ```
 
 **Result and comparison, or explanation of why this cannot be recreated:**
 
-[Your response here.]
+The results from the code (151525 vehicles) are exactly identical to the results from the dashboard.
 
 #### 3. Year-to-date 2026 total sales for your county
 
 Use your home county if you are from California; otherwise, use Alameda County.
 
-**County:** [Your county here.]
+**County:** Santa Clara
 
-**Dashboard location and reported value(s):** [Your response here.]
+**Dashboard location and reported value(s):** The number can be found by hovering over Santa Clara county, and the reported value is 14,611 ZEVs newly registered in 2026.
 
 ```{r}
-# Add your dplyr pipeline here.
+zev_County |>
+     filter(zev_County$`Data Year` == 2026, COUNTY == "Santa Clara") |>
+     summarize("YTD Sales in Santa Clara County" = sum(`Number of Vehicles`))
 ```
 
 **Result and comparison, or explanation of why this cannot be recreated:**
 
-[Your response here.]
+The results from the code (14611 vehicles) and the dashboard are exactly identical.
 
 #### 4. 2026 total sales separated by BEV, PHEV, and FCEV
 
