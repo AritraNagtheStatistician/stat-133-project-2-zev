@@ -60,7 +60,8 @@ For each statistic, identify where it appears on the dashboard and recreate it f
 
 ```{r}
 zev_County |>
-     summarize("Cumulative light-duty ZEV sales" = sum(`Number of Vehicles`))
+     summarize("Cumulative light-duty ZEV sales" = sum(`Number of Vehicles`)) |>
+     gt()
 ```
 
 **Result and comparison, or explanation of why this cannot be recreated:**
@@ -74,7 +75,8 @@ The results from the dashboard and the code (2702646 vehicles) are exactly ident
 ```{r}
 zev_County |>
      filter(zev_County$`Data Year` == 2026) |>
-     summarize("2026 YTD Sales" = sum(`Number of Vehicles`))
+     summarize("2026 YTD Sales" = sum(`Number of Vehicles`)) |>
+     gt()
 ```
 
 **Result and comparison, or explanation of why this cannot be recreated:**
@@ -92,7 +94,8 @@ Use your home county if you are from California; otherwise, use Alameda County.
 ```{r}
 zev_County |>
      filter(zev_County$`Data Year` == 2026, COUNTY == "Santa Clara") |>
-     summarize("YTD Sales in Santa Clara County" = sum(`Number of Vehicles`))
+     summarize("YTD Sales in Santa Clara County" = sum(`Number of Vehicles`)) |>
+     gt()
 ```
 
 **Result and comparison, or explanation of why this cannot be recreated:**
@@ -107,7 +110,8 @@ The results from the code (14611 vehicles) and the dashboard are exactly identic
 zev_County |>
      filter(zev_County$`Data Year` == 2026) |>
      group_by(FUEL_TYPE) |>
-     summarize("2026 total sales" = sum(`Number of Vehicles`))
+     summarize("2026 total sales" = sum(`Number of Vehicles`)) |>
+     gt()
 ```
 
 **Result and comparison, or explanation of why this cannot be recreated:**
@@ -135,7 +139,8 @@ zev_County |>
      filter(MAKE == "Tesla", zev_County$`Data Year` == 2026) |>
      group_by(MODEL) |>
      summarize("Number of Tesla Sales in 2026 by Model" = sum(`Number of Vehicles`)) |>
-     arrange(desc(`Number of Tesla Sales in 2026 by Model`)) 
+     arrange(desc(`Number of Tesla Sales in 2026 by Model`)) |>
+     gt()
 
 ```
 
@@ -211,7 +216,7 @@ Percent_Change_By_Fuel_Type <- zev_County |>
      mutate("Percent Change in Total Sales" = ifelse(`Quarter` == 2, "-", percent_change(`Total Sales By Quarter`))) |>
      filter(FUEL_TYPE != "Hydrogen") |>
      select(-3)
-data.frame("Quarter" = Percent_Change_Total$Quarter, "Total Percent Change in Sales" = Percent_Change_Total$`Percent Change in Total Sales`, "Percent Change in Sales for BEVs" = filter(Percent_Change_By_Fuel_Type, FUEL_TYPE == "Electric")$`Percent Change in Total Sales`, "Percent Change in Sales for PHEVs" = filter(Percent_Change_By_Fuel_Type, FUEL_TYPE == "PHEV")$`Percent Change in Total Sales`)
+data.frame("Quarter" = Percent_Change_Total$Quarter, "Total Percent Change in Sales" = Percent_Change_Total$`Percent Change in Total Sales`, "Percent Change in Sales for BEVs" = filter(Percent_Change_By_Fuel_Type, FUEL_TYPE == "Electric")$`Percent Change in Total Sales`, "Percent Change in Sales for PHEVs" = filter(Percent_Change_By_Fuel_Type, FUEL_TYPE == "PHEV")$`Percent Change in Total Sales`) 
 ```
 
 **Answer and comparison of BEVs and PHEVs:** There was a sharp spike in electric vehicle sales in Q3 2025 of 25% followed by a sharp drop of 38% in Q4 2025. There is a similar trend for BEVs, with a sharp spike of 30% in sales in Q3 2025 followed by a sharp drop of 36% in Q4 2025. PHEVs, however, experienced a small drop in sales in Q3 2025 and a sharp drop of 48% in Q4. Thus, the trend of sales is not consistent with BEVs and the overall market for Q3, but it is consistent with the trends for Q4. 
@@ -223,12 +228,21 @@ data.frame("Quarter" = Percent_Change_Total$Quarter, "Total Percent Change in Sa
 Compute a Herfindahl index across makes for each year. Is the ZEV market becoming more or less concentrated?
 
 ```{r}
-
+Herfindahl_Index <- function(MAKE_chr_vector) {
+     sales_numbers_by_company = summary(as.factor(MAKE_chr_vector))
+     market_share = sales_numbers_by_company/sum(sales_numbers_by_company)
+     index = sum(market_share^2)
+     return(index)
+}
+zev_County |>
+     group_by(`Data Year`) |>
+     summarize("Herfindahl Index" =  Herfindahl_Index(MAKE)) |>
+     gt()
 ```
 
-**Answer and interpretation:** [Your response here.]
+**Answer and interpretation:** The Herfindahl index declined sharply from 2008 to 2014, at a slower rate from 2014 to 2019, increased in 2020, declined slowly until 2025, and then ticked up slightly in 2026. This long-term trend suggests that competition in the EV market grew sharply from 2008 to 2014 and then grew more slowly after 2014. 
 
-**Strongest reason this analysis could be misleading:** [Your response here.]
+**Strongest reason this analysis could be misleading:** This analysis could be misleading because it does not reflect the rapid growth of large EV companies like Tesla, which could still cause a large amount of market concentration even if the number of companies in the EV market is large enough to drive down the Herfindahl index.
 
 #### D. Brand Geography
 
