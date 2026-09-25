@@ -28,6 +28,8 @@ zev_Readme <- read_excel("data/New_ZEV_Sales_Last_updated_07-17-2026_ada.xlsx",
      sheet = "Readme")
 zev_ZIP <- read_excel("data/New_ZEV_Sales_Last_updated_07-17-2026_ada.xlsx",
      sheet = "ZIP")
+library(tidyverse)
+library(gt)
 ```
 
 #### What does the data record?
@@ -154,7 +156,8 @@ zev_County |>
      summarize("Sales by Make and Model" = sum(`Number of Vehicles`)) |>
      mutate("Total Sales by Make" = sum(`Sales by Make and Model`)) |>
      arrange(desc(`Total Sales by Make`), desc(`Sales by Make and Model`)) |>
-     select(-4)
+     select(-4) |>
+     gt()
 ```
 
 **Result and comparison, or explanation of why this cannot be recreated:**
@@ -165,16 +168,23 @@ I was able to replicate the dashboard exactly by creating an auxillary column li
 
 Select **four of the following five questions**. For each selected question, include your analysis and state the strongest reason someone could argue that your analysis is misleading.
 
-**Questions selected:** [List four letters here.]
+**Questions selected:** A, B, C, E
 
 #### A. Your Questions
 
 Select one of the questions you wrote in Part 1 and answer it using the data. If it cannot be answered, explain what additional data you would need.
 
-**Selected question:** [Your question here.]
+**Selected question:** How fast have the sales of electric vehicles grown from year-to-year?
 
 ```{r}
-# Add your analysis code here, if applicable.
+zev_County |>
+     group_by(`Data Year`) |>
+     summarize("Total Sales By Year" = sum(`Number of Vehicles`)) |>
+     filter(`Data Year` != 2026) |>
+     mutate(`Year-over-Year % Growth` = paste((round((`Total Sales By Year`- lag(`Total Sales By Year`)/lag(`Total Sales By Year`)*100), 2)), "%", sep = "")) |>
+     filter(`Year-over-Year % Growth` != "NA%") |>
+     select(1,3) |>
+     gt()
 ```
 
 **Answer, or additional data needed:** [Your response here.]
