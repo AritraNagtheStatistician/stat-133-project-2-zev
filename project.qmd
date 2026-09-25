@@ -199,19 +199,31 @@ zev_County |>
 The assignment describes incentives ending on September 30, 2025. Is there a Q3 2025 surge followed by a Q4 drop, and does it differ between BEVs and PHEVs?
 
 ```{r}
-# Add your analysis code here.
+Percent_Change_Total <- zev_County |>
+     filter(`Data Year` == 2025, `Quarter` %in% 2:4) |>
+     group_by(Quarter) |>
+     summarize('Total Sales By Quarter' = sum(`Number of Vehicles`)) |>
+     mutate("Percent Change in Total Sales" = ifelse(`Quarter` == 2, "-", percent_change(`Total Sales By Quarter`))) 
+Percent_Change_By_Fuel_Type <- zev_County |>
+     filter(`Data Year` == 2025, `Quarter` %in% 2:4) |>
+     group_by(`FUEL_TYPE`, Quarter) |>
+     summarize('Total Sales By Quarter' = sum(`Number of Vehicles`)) |>
+     mutate("Percent Change in Total Sales" = ifelse(`Quarter` == 2, "-", percent_change(`Total Sales By Quarter`))) |>
+     filter(FUEL_TYPE != "Hydrogen") |>
+     select(-3)
+data.frame("Quarter" = Percent_Change_Total$Quarter, "Total Percent Change in Sales" = Percent_Change_Total$`Percent Change in Total Sales`, "Percent Change in Sales for BEVs" = filter(Percent_Change_By_Fuel_Type, FUEL_TYPE == "Electric")$`Percent Change in Total Sales`, "Percent Change in Sales for PHEVs" = filter(Percent_Change_By_Fuel_Type, FUEL_TYPE == "PHEV")$`Percent Change in Total Sales`)
 ```
 
-**Answer and comparison of BEVs and PHEVs:** [Your response here.]
+**Answer and comparison of BEVs and PHEVs:** There was a sharp spike in electric vehicle sales in Q3 2025 of 25% followed by a sharp drop of 38% in Q4 2025. There is a similar trend for BEVs, with a sharp spike of 30% in sales in Q3 2025 followed by a sharp drop of 36% in Q4 2025. PHEVs, however, experienced a small drop in sales in Q3 2025 and a sharp drop of 48% in Q4. Thus, the trend of sales is not consistent with BEVs and the overall market for Q3, but it is consistent with the trends for Q4. 
 
-**Strongest reason this analysis could be misleading:** [Your response here.]
+**Strongest reason this analysis could be misleading:** There are many factors that could have influenced a decline in EV sales in Q4 2025 such as increases in car prices and changes in the general state of the economy. This exploratory analysis is not sufficient to identify the actual causal effect of the termination of the policy on total EV sales, BEV sales, and PHEV sales. Doing a proper causal analysis would require tools that are beyond the scope of Stat 133 and are taught in courses such as Stat 156 and Econ 143. 
 
 #### C. Market Concentration
 
 Compute a Herfindahl index across makes for each year. Is the ZEV market becoming more or less concentrated?
 
 ```{r}
-# Add your analysis code here.
+
 ```
 
 **Answer and interpretation:** [Your response here.]
