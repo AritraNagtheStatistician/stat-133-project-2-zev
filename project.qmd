@@ -190,9 +190,9 @@ zev_County |>
      gt()
 ```
 
-**Answer, or additional data needed:** 
+**Answer, or additional data needed:** EV sales have experienced unstable growth, with the growth peaking in 2011 at 2420% and reaching a low of -15% in 2020. The sales appeared to experience higher growth from 2009-2018 as the market was expanding, a downturn in 2019-2020, and a rebound from 2021. 
 
-**Strongest reason this analysis could be misleading:**  
+**Strongest reason this analysis could be misleading:**  Some of the large growth rates such as the 2420% growth rate in 2011 could have been due to hype rushes or the creation of new makes, so they might be more reflective of one-off events than a general growth trend.
 
 #### B. Tax Credit Effect
 
