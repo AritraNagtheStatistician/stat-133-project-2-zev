@@ -244,19 +244,6 @@ zev_County |>
 
 **Strongest reason this analysis could be misleading:** This analysis could be misleading because it does not reflect the rapid growth of large EV companies like Tesla, which could still cause a large amount of market concentration even if the number of companies in the EV market is large enough to drive down the Herfindahl index.
 
-#### D. Brand Geography
-
-Which make is disproportionately popular in each county compared with its statewide share? Explain how you construct your statistic and justify any data exclusions.
-
-**Statistic and any exclusions:** [Your response here.]
-
-```{r}
-# Add your analysis code here.
-```
-
-**Answer and interpretation:** [Your response here.]
-
-**Strongest reason this analysis could be misleading:** [Your response here.]
 
 #### E. The Elon Effect
 
@@ -270,14 +257,21 @@ rep_counties <- c("Kern", "Shasta", "Modoc", "Lassen", "Tehama", "Kings",
                   "Placer", "El Dorado")
 ```
 
-**Comparison years and rationale:** [Your response here.]
+**Comparison years and rationale:** I will use the comparison year of 2024 because this choice allows for the best possible control of changing economic factors, as it is the year right before Trump's administration started. 
 
-**Choice of raw sales counts or proportion of ZEV sales, and what this statistic does and does not control for:** [Your response here.]
+**Choice of raw sales counts or proportion of ZEV sales, and what this statistic does and does not control for:** I will use the proportion of ZEV sales because this will help control for broader changes in the economy and governmental policy that affect marketwide ZEV demand. However, this will not control for broader shifts in the market that occur from 2024 to 2025 or fixed properties of the market share in each county. 
 
 ```{r}
-# Add your analysis code here.
+zev_County |>
+     filter(when_any(`Data Year` == 2024, `Data Year` == 2025), ((COUNTY %in% dem_counties) | (COUNTY %in% rep_counties))) |>
+     mutate("County Politics" = ifelse(COUNTY %in% dem_counties, "Democrat", "Republican")) |>
+     group_by(`Data Year`,`County Politics`) |>
+     mutate("if.Tesla.auxillary" = ifelse(MAKE == "Tesla", `Number of Vehicles`, 0)) |>
+     summarize("Tesla Market Share" = (sum(if.Tesla.auxillary)/sum(`Number of Vehicles`)*100)) |>
+     arrange(`County Politics`, `Data Year`) 
+     
 ```
 
-**Answer and interpretation:** [Your response here.]
+**Answer and interpretation:** The Elon effect does not appear to exist, as the decline in the market share of Tesla was from 44.5% to 41.1% in the Democrat counties when aggregated together (or a decline of 3.4%) while the decline in the market share of Tesla was from 48.5% to 44.7% in the Repulican counties when aggregated together (48.5% to 44.7%). This does suggest that, when considered in aggregate, Elon's founding of DOGE did not appear to differentially affect the market share of Tesla along the lines of political affiliation, with the market shares declining in both Democrat and Republican counties. 
 
-**Strongest reason this analysis could be misleading:** [Your response here.]
+**Strongest reason this analysis could be misleading:** This analysis, as it aggregates across the counties, hides possible granular changes that could have occurred at the county level. Furthermore, it does not control for other economic and geopolitical factors such as the chip shortage which caused EV prices to rise. Finally, this analysis does not granularly isolate the effect itself. Doing so would require analysis at the quarterly level. A proper analysis of the Elon effect would require what is known in econometrics as a difference-in-difference model, which would compare the difference between the market share in Democrat countries pre- and post-treatment and the difference in market share in Republican counties pre- and post-treatment. This, however, is beyond the scope of Stat 133. 
