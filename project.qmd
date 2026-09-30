@@ -24,10 +24,6 @@ Save `New_ZEV_Sales_Last_updated_07-17-2026_ada.xlsx` in your repository's `data
 library(readxl)
 zev_County <- read_excel("data/New_ZEV_Sales_Last_updated_07-17-2026_ada.xlsx",
   sheet = "County")
-zev_Readme <- read_excel("data/New_ZEV_Sales_Last_updated_07-17-2026_ada.xlsx",
-     sheet = "Readme")
-zev_ZIP <- read_excel("data/New_ZEV_Sales_Last_updated_07-17-2026_ada.xlsx",
-     sheet = "ZIP")
 library(tidyverse)
 library(gt)
 ```
