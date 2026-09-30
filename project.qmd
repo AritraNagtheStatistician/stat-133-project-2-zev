@@ -203,7 +203,7 @@ zev_County |>
 
 The assignment describes incentives ending on September 30, 2025. Is there a Q3 2025 surge followed by a Q4 drop, and does it differ between BEVs and PHEVs?
 
-```{r}
+```{r, message=FALSE}
 Percent_Change_Total <- zev_County |>
      filter(`Data Year` == 2025, `Quarter` %in% 2:4) |>
      group_by(Quarter) |>
