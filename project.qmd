@@ -190,7 +190,7 @@ zev_County |>
      summarize("Total Sales By Year" = sum(`Number of Vehicles`)) |>
      filter(`Data Year` != 2026) |>
      mutate(`Year-over-Year % Growth` = percent_change(`Total Sales By Year`)) |>
-     filter(`Year-over-Year % Growth` != "NA%") |>
+     mutate(`Year-over-Year % Growth` = str_replace(`Year-over-Year % Growth`, "NA%", "-")) |>
      select(1,3) |>
      gt()
 ```
