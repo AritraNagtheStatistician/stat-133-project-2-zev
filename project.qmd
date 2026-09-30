@@ -20,7 +20,7 @@ Write three different questions you are curious about that can be answered by in
 
 Save `New_ZEV_Sales_Last_updated_07-17-2026_ada.xlsx` in your repository's `data/` folder. Add code below to load the packages you need and import the County sheet as `zev`.
 
-```{r}
+```{r, message=FALSE}
 library(readxl)
 zev_County <- read_excel("data/New_ZEV_Sales_Last_updated_07-17-2026_ada.xlsx",
   sheet = "County")
@@ -154,7 +154,7 @@ Optional extra challenge: replicate the dashboard’s row arrangement.
 
 **Dashboard location and reported value(s):** 
 
-```{r}
+```{r, message=FALSE}
 zev_County |>
      filter(`Data Year` == 2026) |>
      group_by(MAKE, MODEL) |>
@@ -261,7 +261,7 @@ rep_counties <- c("Kern", "Shasta", "Modoc", "Lassen", "Tehama", "Kings",
 
 **Choice of raw sales counts or proportion of ZEV sales, and what this statistic does and does not control for:** I will use the proportion of ZEV sales because this will help control for broader changes in the economy and governmental policy that affect marketwide ZEV demand. However, this will not control for broader shifts in the market that occur from 2024 to 2025 or fixed properties of the market share in each county. 
 
-```{r}
+```{r, message=FALSE}
 zev_County |>
      filter(when_any(`Data Year` == 2024, `Data Year` == 2025), ((COUNTY %in% dem_counties) | (COUNTY %in% rep_counties))) |>
      mutate("County Politics" = ifelse(COUNTY %in% dem_counties, "Democrat", "Republican")) |>
